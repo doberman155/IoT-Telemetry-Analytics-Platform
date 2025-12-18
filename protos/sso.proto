@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package sso;
+
+option go_package = "iot-platform/protos/gen/sso";
+
+service AuthChecker {
+  rpc ValidateDeviceToken (ValidateTokenRequest) returns (ValidateTokenResponse);
+}
+
+
+message ValidateTokenRequest {
+  string token = 1;
+}
+
+message ValidateTokenResponse {
+  string device_id = 1;
+  bool valid = 2;
+}
